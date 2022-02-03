@@ -1,3 +1,5 @@
+![StudyBuddy_DB](https://user-images.githubusercontent.com/90008924/152262565-aa3a9c8f-13cc-43c7-9518-e29d22de9dd9.png)
+
 [Database Schema Diagram](https://dbdiagram.io/d/61f9be7485022f4ee524eb6f)  
 
 ## Users
@@ -20,8 +22,8 @@
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
-user_id references users.id  
-deck_id references decks.id
+* `user_id` references `users.id`  
+* `deck_id` references `decks.id`
 
 ## User_study_card
 |column name| data type| detail |
@@ -33,8 +35,8 @@ deck_id references decks.id
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
-user_id references users.id  
-card_id references cards.id
+* `user_id` references `users.id`  
+* `card_id` references `cards.id`
 
 ## Decks
 | column name| data type| detail |
@@ -46,7 +48,7 @@ card_id references cards.id
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
-user_id references users.id
+* `user_id` references `users.id`
 
 ## Cards
 | column name| data type| detail |
@@ -58,7 +60,7 @@ user_id references users.id
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
-deck_id references decks.id
+* `deck_id` references `decks.id`
 
 ## Tags
 | column name| data type| detail |
@@ -81,6 +83,6 @@ deck_id references decks.id
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
-user_id references users.id  
-deck_id references decks.id
+* `user_id` references `users.id`  
+* `deck_id` references `decks.id`
 

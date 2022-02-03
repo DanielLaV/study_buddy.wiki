@@ -77,7 +77,7 @@
     * so that I can try again without needing to refill every input field.
 * I can see a button to submit the deck.
 
-#### Acceptance Criteria.
+#### Acceptance Criteria
 - [ ] A logged in user who is on the `/decks` page sees a `Create New Deck` button.
 - [ ] After clicking the `Create New Deck` button, a form for creating a deck is rendered.
 - [ ] The form has inputs where the user can fill out the title of the deck, description, and tags.

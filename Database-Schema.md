@@ -1,3 +1,5 @@
+[Database Schema Diagram](https://dbdiagram.io/d/61f9be7485022f4ee524eb6f)  
+
 ## Users
 |column name| data type| detail |
 | ------------- | ------------- | ------------- |

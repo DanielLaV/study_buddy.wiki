@@ -71,7 +71,7 @@
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
-deck_id references decks.id
+* `deck_id` references `decks.id`
 
 ## Comments
 | column name| data type| detail |

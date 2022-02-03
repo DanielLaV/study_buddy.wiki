@@ -6,9 +6,9 @@
 |column name| data type| detail |
 | ------------- | ------------- | ------------- |
 | id | integer | not null, primary key |
-| username | string | not null, unique |
+| username | string(32) | not null, unique |
 | passwordHash | binary | not null |
-| bio | text | |
+| bio | text(512) | |
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
@@ -45,8 +45,8 @@
 | column name| data type| detail |
 | ------------- | ------------- | ------------- |
 | id | integer | not null, primary key |
-| title | string | not null |
-| description | string | |
+| title | string(64) | not null |
+| description | string(256) | |
 | user_id | integer | not null, foreign key |
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
@@ -58,8 +58,8 @@
 | column name| data type| detail |
 | ------------- | ------------- | ------------- |
 | id | integer | not null, primary key |
-| front | string | not null |
-| back | string | not null |
+| front | string(512) | not null |
+| back | string(512) | not null |
 | deck_id | integer | not null, foreign key |
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
@@ -71,7 +71,7 @@
 | column name| data type| detail |
 | ------------- | ------------- | ------------- |
 | id | integer | not null, primary key |
-| name | string | not null |
+| name | string(16) | not null |
 | deck_id | integer | not null, foreign key |
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
@@ -83,7 +83,7 @@
 | column name| data type| detail |
 | ------------- | ------------- | ------------- |
 | id | integer | not null, primary key |
-| content | text | not null |
+| content | text(256) | not null |
 | user_id | integer | not null, foreign key |
 | deck_id | integer | not null, foreign key |
 | created_at | timestamp | not null |

@@ -12,6 +12,7 @@
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
+
 ## User_study_deck
 |column name| data type| detail |
 | ------------- | ------------- | ------------- |
@@ -24,6 +25,7 @@
 
 * `user_id` references `users.id`  
 * `deck_id` references `decks.id`
+
 
 ## User_study_card
 |column name| data type| detail |
@@ -38,6 +40,7 @@
 * `user_id` references `users.id`  
 * `card_id` references `cards.id`
 
+
 ## Decks
 | column name| data type| detail |
 | ------------- | ------------- | ------------- |
@@ -49,6 +52,7 @@
 | updated_at | timestamp | not null |
 
 * `user_id` references `users.id`
+
 
 ## Cards
 | column name| data type| detail |
@@ -62,6 +66,7 @@
 
 * `deck_id` references `decks.id`
 
+
 ## Tags
 | column name| data type| detail |
 | ------------- | ------------- | ------------- |
@@ -72,6 +77,7 @@
 | updated_at | timestamp | not null |
 
 * `deck_id` references `decks.id`
+
 
 ## Comments
 | column name| data type| detail |

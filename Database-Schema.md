@@ -18,7 +18,7 @@
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
-user_id references users.id
+user_id references users.id  
 deck_id references decks.id
 
 ## User_study_card
@@ -31,19 +31,54 @@ deck_id references decks.id
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
-user_id references users.id
+user_id references users.id  
 card_id references cards.id
+
+## Decks
+| column name| data type| detail |
+| ------------- | ------------- | ------------- |
+| id | integer | not null, primary key |
+| title | string | not null |
+| description | string | |
+| user_id | integer | not null, foreign key |
+| created_at | timestamp | not null |
+| updated_at | timestamp | not null |
+
+user_id references users.id
+
+## Cards
+| column name| data type| detail |
+| ------------- | ------------- | ------------- |
+| id | integer | not null, primary key |
+| front | string | not null |
+| back | string | not null |
+| deck_id | integer | not null, foreign key |
+| created_at | timestamp | not null |
+| updated_at | timestamp | not null |
+
+deck_id references decks.id
+
+## Tags
+| column name| data type| detail |
+| ------------- | ------------- | ------------- |
+| id | integer | not null, primary key |
+| name | string | not null |
+| deck_id | integer | not null, foreign key |
+| created_at | timestamp | not null |
+| updated_at | timestamp | not null |
+
+deck_id references decks.id
 
 ## Comments
 | column name| data type| detail |
 | ------------- | ------------- | ------------- |
 | id | integer | not null, primary key |
-| userId | integer | not null, foreign key |
-| storyId | integer | not null, foreign key |
-| content | text | |
+| content | text | not null |
+| user_id | integer | not null, foreign key |
+| deck_id | integer | not null, foreign key |
 | created_at | timestamp | not null |
 | updated_at | timestamp | not null |
 
-userId references users.id
+user_id references users.id  
+deck_id references decks.id
 
-storyId references story.id

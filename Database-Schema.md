@@ -1,4 +1,4 @@
-![StudyBuddy_DB](https://user-images.githubusercontent.com/90008924/152262955-487d41de-eb40-466a-a276-9fafad6f4fff.png)
+![Study-Buddy-DB](https://user-images.githubusercontent.com/90008924/152578734-bad368bf-b599-40f9-a3d9-6b2e16fafd73.png)
 
 [Database Schema Diagram](https://dbdiagram.io/d/61f9be7485022f4ee524eb6f)  
 

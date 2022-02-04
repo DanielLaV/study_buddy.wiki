@@ -7,6 +7,7 @@
 | ------------- | ------------- | ------------- |
 | id | integer | not null, primary key |
 | username | string(32) | not null, unique |
+| email | string(32) | not null, unique |
 | passwordHash | binary | not null |
 | bio | text(512) | |
 | created_at | timestamp | not null |

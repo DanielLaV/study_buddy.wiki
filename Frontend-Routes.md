@@ -20,7 +20,7 @@ This page displays the specific deck and its contents. It also displays the navi
 ## `/user-study-deck/:deckId`
 ### Study List
 This page displays a list of all of the decks that the user has added to their "Study List".
-    * `GET /user-study-deck/:userId`
+* `GET /user-study-deck/:userId`
 
 ## `/decks/:deckId/:cardId`
 ### Card Details

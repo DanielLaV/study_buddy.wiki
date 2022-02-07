@@ -17,10 +17,10 @@ This page displays the specific deck and its contents. It also displays the navi
 * `PUT /decks/:deckId`
 * `DELETE /decks/:deckId`
 
-## `/user-study-deck/:userId`
+## `/user-study-decks/:userId`
 ### Study List
 This page displays a list of all of the decks that the user has added to their "Study List".
-* `GET /user-study-deck/:userId`
+* `GET /user-study-decks/:userId`
 
 ## `/decks/:deckId/:cardId`
 ### Card Details

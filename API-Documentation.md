@@ -32,7 +32,7 @@ This web app uses the following API routes to dynamically update the page.
 
 ### `Study List`
 * An authenticated user may add or remove decks to their `Study List` without causing a refresh or redirect.
-    * `POST /api/user-study-deck/:deckId`
+    * `POST /api/user-study-decks/:deckId`
 
 ### Studying a Deck
 * When studying a card, an authenticated user may view a card, reveal its answer, and mark it as correct or incorrect without causing a refresh.

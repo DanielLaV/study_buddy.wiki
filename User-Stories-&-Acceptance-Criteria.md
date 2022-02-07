@@ -175,15 +175,15 @@
 ### Viewing Decks Added To `Study List`
 * As an authenticated user, when I am viewing a deck (`/decks/:deckId/`) and I have previously added that deck to my `Study List`, I will see that I have previously added the deck to my `Study List`.
 * As an authenticated user, I will see a `Study List` link on the navigation bar.
-    * When I click that link, I will be routed to `/user-study-deck/:userId`.
-* When I am viewing `/user-study-deck/:userId`, I can see all decks that I have added to my `Study List`.
+    * When I click that link, I will be routed to `/user-study-decks/:userId`.
+* When I am viewing `/user-study-decks/:userId`, I can see all decks that I have added to my `Study List`.
     * If I have not added any decks to my `Study List`, I will see a message that says I have not added any decks to my `Study List`.
 
 #### Acceptance Criteria
 - [ ] When an authenticated user is viewing a deck (`/decks/:deckId/`) that they have previously added to their `Study List`, they will see that they have previously added the deck to their `Study List`.
 - [ ] An authenticated user will see a `Study List` link on the navigation bar.
-    - [ ] When they click that link, they will be routed to `/user-study-deck/:userId` and all decks that they have marked as `Study List` will be displayed.
-- [ ] If an authenticated user has not marked any decks as `Study List`, when they view `/user-study-deck/:userId`, they will see a message that indicates that they have not marked any decks as `Study List`.
+    - [ ] When they click that link, they will be routed to `/user-study-decks/:userId` and all decks that they have marked as `Study List` will be displayed.
+- [ ] If an authenticated user has not marked any decks as `Study List`, when they view `/user-study-decks/:userId`, they will see a message that indicates that they have not marked any decks as `Study List`.
 
 ### Studying a Deck
 * As an authenticated user, I will be able to study decks that I have marked as `Study List`.

@@ -53,11 +53,11 @@
 
 ### Demo User Enablement
 
-* As an unregistered and unauthorized user who wants to demo Study Buddy, I can enter the site via a single-button click on the login and signup form
+* As an unregistered and unauthorized user who wants to demo Study Buddy, I can enter the site via a single-button click on the splash page
     * so that I can view features of the website without creating an account.
 
 #### Acceptance Criteria
-- [ ] On the login page, any user can view a “Log in as Demo User” button.
+- [ ] On the splash page, any user can view a “Demo User” button.
     - [ ] Upon clicking the button, the user can access all features of the site with session-based authentication.
 
 ## Decks
@@ -66,7 +66,6 @@
 * As a logged in user, when I am on the `/decks` page, I can create decks to share with other users.
     * I can see a `Create New Deck` button when I am on the `/decks` page.
 * When I click the `Create New Deck` button, I see a form for creating a new deck.
-    * I must add at least one card in order to create the deck.
 * When I enter invalid data on the `Create New Deck` form, the page will inform me of the failed validations and repopulate the form with the valid entries
     * so that I can try again without needing to refill every input field.
 * I can see a button to submit the deck.
@@ -74,10 +73,10 @@
 #### Acceptance Criteria.
 - [ ] A logged in user who is on the `/decks` page sees a `Create New Deck` button.
 - [ ] After clicking the `Create New Deck` button, a form for creating a deck is rendered.
-- [ ] The form has inputs where the user can fill out the title of the deck, description, and tags.
+- [ ] The form has inputs where the user can fill out the title of the deck and description.
 - [ ] When user enters invalid data on the `Create New Deck` form, the page will inform the user of the failed validations and repopulate the form with the valid entries, so that the user can try again without needing to refill every input field.
 - [ ] A button to submit the deck is shown.
-- [ ] When a user submits the deck, the user will be redirected to `/decks:deckId`, where it can be viewed by other users.
+- [ ] When a user submits the deck, the user remain on the page that they were on.
 
 ### Viewing Decks
 * As an authenticated user, I can view all decks by clicking a button in the navigation bar.
@@ -85,7 +84,7 @@
 
 #### Acceptance Criteria
 - [ ] Navigation bar must have a button for viewing all decks (`/decks`)
-- [ ] The user can click on a deck to view its details (title, description, deck composition (including number of cards), tags).
+- [ ] The user can click on a deck to view its details (title, description, deck composition, tags).
 - [ ] Only logged in users can view `/decks`.
 - [ ] Only logged in users can view `/decks/:deckId`.
 
@@ -145,7 +144,6 @@
 * As a logged-in user and viewing a deck that they have created (`/decks/:deckId/`), I can delete a card that I have created.
 * I will only see a `Delete Card` button if I am the user who created the card.
 * When I click the `Delete Card` button, the card will no longer exist.
-* If I try to navigate to the URL of the card that I have deleted, I will get a `404` error.
 * I will not be able to delete the cards that other users have created.
 * I will be able to create a new card with the same information as the card that I have deleted.
 * After I have successfully deleted a card, the `/decks/:deckId/` page will re-render.
@@ -154,7 +152,6 @@
 - [ ] When a user is viewing a deck that they have created (`/decks/:deckId/`), a `Delete Card` button will be visible.
 - [ ] The user will only see a `Delete Card` button only if they are the user who created the card.
 - [ ] When the user clicks the `Delete Card` button, the card will be deleted.
-- [ ] If the user tries to navigate to the URL of the card that they have deleted, they will get a `404` error.
 - [ ] A user cannot delete a card that they have not created.
 - [ ] A user will be able to create a new card with the same name as the card that they have deleted.
 - [ ] Upon successful deletion of a card, the `/decks/:deckId/` page will re-render.
@@ -162,14 +159,14 @@
 ## Study Decks
 
 ### Adding Decks to or Removing Decks From `Study List`
-* As an authenticated user, when I am viewing a deck (`/decks/:deckId/`), I can add any deck to my `Study List`.
-    * I can remove a deck from my `Study List` when I am viewing a deck (`/decks/:deckId/`).
+* As an authenticated user, I can add any deck to my `Study List` anywhere a deck is viewable.
+    * I can remove a deck from my `Study List` when I am viewing a deck.
     * I can re-add a deck to my `Study List` that I had previously removed from my `Study List`.
 
 #### Acceptance Criteria
-- [ ] When an authenticated user is viewing a deck (`/decks/:deckId/`), they can add any deck to their `Study List`.
-- [ ] When an authenticated user is viewing a deck (`/decks/:deckId/`), they can remove any deck that they have added to their `Study List`.
-- [ ] When an authenticated user is viewing a deck (`/decks/:deckId/`), they can re-add any deck that they have previously removed from their `Study List`.
+- [ ] When an authenticated user is viewing a deck anywhere on the site, they can add any deck to their `Study List`.
+- [ ] When an authenticated user is viewing a deck anywhere on the site, they can remove any deck that they have added to their `Study List`.
+- [ ] When an authenticated user is viewing a deck anywhere on the site, they can re-add any deck that they have previously removed from their `Study List`.
 
 
 ### Viewing Decks Added To `Study List`
@@ -185,49 +182,26 @@
     - [ ] When they click that link, they will be routed to `/user-study-decks/:userId` and all decks that they have marked as `Study List` will be displayed.
 - [ ] If an authenticated user has not marked any decks as `Study List`, when they view `/user-study-decks/:userId`, they will see a message that indicates that they have not marked any decks as `Study List`.
 
-### Studying a Deck
-* As an authenticated user, I will be able to study decks that I have marked as `Study List`.
-* When I am viewing a deck (`/decks/:deckId/`) that I have previously marked as `Study List`, I can click a button that says `Study`.
-* When I am viewing a deck (`/decks/:deckId/`) that I have not previously marked as `Study List`, I can click a button that says `Study`. Clicking the `Study` button will add the deck to my `Study List` and initiate a study session.
-* When I click the `Study` button, I will see one card at a time. I will only see the front side of the card. In order to see the answer, I will have to click a `Reveal Answer` button.
-* When I click the `Reveal Answer` button, I can indicate if I got the answer right or not.
-    * If I indicate that I have gotten the answer correct, the card will change color to indicate that I got the answer correct.
-    * If I indicate that I have gotten the answer wrong, the card will not change color.
-* I can see each card at least once while studying a deck.
-* If I have indicated that I have gotten all answers in a deck correct, the deck will remain in my `Study List`.
-
-#### Acceptance Criteria
-- [ ] Authenticated users can study any deck.
-- [ ] When they are viewing a deck (`/decks/:deckId/`) that they have previously added to their `Study List`, they can click a button that says `Study`.
-- [ ] When they are viewing a deck (`/decks/:deckId/`) that they have not previously added to their `Study List`, they can click a button that says `Study`. The deck will be added to their `Study List` and a study session will begin.
-- [ ] When they click the `Study` button, they will see one card at a time. They will only see the front side of the card. In order to see the answer, they will have to click a `Reveal Answer` button.
-- [ ] When they click the `Reveal Answer` button, they can indicate if they got the answer right or wrong.
-    - [ ] If they indicate that they have gotten the answer correct, the card will change color.
-    - [ ] If they indicate that they have gotten the answer wrong, the card will not change color.
-- [ ] The user can see each card at least once while studying a deck.
-- [ ] If the user has indicated that they have gotten all answers in a deck correct, the deck will remain in their `Study List`.
-
 ## Deck Tags
 
 ### Creating a Tag for a Deck
 * As a logged-in user, when I am viewing a deck that I have created on the `/decks/:deckId` page, I can add a tag to that deck
-    * by clicking on an `Add a Tag` button.
-* When I click the `Add a Tag` button, I will see a form where I can enter tags for that deck.
+    * by clicking on an `Add Tag` button.
+* When I click the `Add Tag` button, I will see a form where I can enter tags for that deck.
 * When I enter invalid data on the `Add a Tag` form, the page will inform me of the failed validations and repopulate the form with the valid entries
     * so that I can try again without needing to refill every input field.
-* I will see a `Submit` button for my tags.
-* When I click on the `Submit` button, my tags will appear on the page
+* I will see a `Add Tags to Deck` button for my tags.
+* When I click on the `Add Tags to Deck` button, my tags will appear on the page
 * When I have successfully created tags for the deck, the page will re-render and I can see the tags for that deck.
 * I should not be able to add tags to a deck that another user has created.
 
 #### Acceptance Criteria
 - [ ] When logged-in users are viewing a deck that they have created on the `/decks/:deckId` page, they will see a `Add a Tag` button.
 - [ ] Only the user who has created the deck is authorized to create tags for that deck.
-- [ ] When authorized users click on the `Add a Tag` button, they will see a form in which to enter tags one at a time.
-- [ ] When users enter invalid data on the `Add a Tag` form, the page will inform them of the failed validations.
-- [ ] Users will see a `Submit` button for their tags.
+- [ ] When authorized users click on the `Add Tag` button, they will see a form in which to enter tags one at a time.
+- [ ] When users enter invalid data on the `Add Tag` form, the page will inform them of the failed validations.
+- [ ] Users will see a `Add Tags to Deck` button to submit their tags.
 - [ ] When the user submits their valid tags, the page will re-render and show the tags that they have created.
-
 
 ### Viewing Tags of a Deck
 * As an authenticated user, when I am on a deck's (`/decks/:deckId`) page, I can view all tags of the deck.
@@ -236,24 +210,6 @@
 #### Acceptance Criteria
 - [ ] When an authenticated user is viewing a deck's (`/decks/:deckId`) page, they can see all tags associated with that deck.
     - [ ] When an authenticated user is viewing a deck's (`/decks/:deckId`) page and clicks on a tag, the API will conduct a search, and the page will display all decks associated with that tag.
-
-### Updating Tags of a Deck
-* As an authenticated user, when I am viewing the deck that I have created on the `/decks/:deckId` page, I can edit the tags for that deck.
-* I will see an interactable `Edit Tags` button.
-* I will not be able to edit the tags of a deck that I did not create.
-* When I click the `Edit Tags` button, a form will render where I can edit the tags.
-* When I enter invalid data on the `Edit Tags` form, the page will inform me of the failed validations.
-* I will see a `Submit` button for my tags.
-* When I click on the `Submit` button, my updated tags will appear on the page.
-* I will not be able to edit tags on a deck that another user has created.
-
-#### Acceptance Criteria
-- [ ] When logged-in users are viewing a deck on the `/decks/:deckId` page, authorized users will see an `Edit Tags` button.
-    - [ ] Only the user who has created the deck will be authorized to edit the tags.
-- [ ] After pressing the `Edit Tags` button, they will see a form that is pre-filled with the deck's current tags. They can then change any existing tags or add new tags.
-- [ ] When users enter invalid data on the `Edit Tags` form, the page will inform them of the failed validations.
-- [ ] Users will see a `Submit` button for their tags.
-- [ ] When the user submits their edited tags, the tags will appear on the page.
 
 ### Deleting a Tag of a Deck
 * As a logged-in user, when I am viewing a deck that I have created on the `/decks/:deckId` page, I can delete any tags that I have added.
@@ -275,14 +231,41 @@
 
 ### Performing a Search
 * As an authenticated user, I can see a search bar on the navigation bar.
-    * When I enter a search query, I will be rerouted to `/search-results`. I will see decks, tags, and card contents that match my search query.
-        * I will see the search results grouped by the resource type. For example, all decks that match the search query will appear together, all tags that match the search query will appear together, etc.
+    * When I enter a search query, I will be rerouted to `/search/:query`. I will see decks and card contents that match my search query.
+        * I will see the search results grouped by the resource type. For example, all decks that match the search query will appear together
 
 #### Acceptance Criteria
 - [ ] When logged-in users are viewing any page, they will see an interactable search bar in the navigation bar.
-- [ ] When the authenticated user enters a search term, they will be rerouted to `/search-results`, the page will display all decks, tags, and cards that match the search term.
+- [ ] When the authenticated user enters a search term, they will be rerouted to `/search/:query`, the page will display all decks and cards that match the search term.
 - [ ] Search results will be grouped by resource type.
 
+
+## User Profile Page
+### Viewing User Profile Page
+* As an authenticated user, I can view my profile page when I navigate to `/`.
+* I can see my username, biography, decks I have created and decks that I have added to my `Study List`.
+
+#### Acceptance Criteria
+- [ ] Only authenticated users will have access to their profile page on `/`.
+- [ ] Username, biography, decks that a user has created and decks that a user has added to their `Study List` will be displayed on `/`.
+
+### Editing a User Profile
+* As an authenticated user, when I am viewing my own profile, I can edit my biography.
+    * I will see an option to edit my biography.
+* When I click the biography section, a form will appear with prepopulated data that is currently in my biography.
+* When I enter invalid data on the edit form, the page will inform me of the failed validations.
+* I will see a `Submit` button for my edited user profile.
+* When I click on the `Submit` button, my edited profile will appear on the `/` page.
+* I will be unable to edit another user's profile.
+
+#### Acceptance Criteria
+- [ ] When an authenticated user is viewing their own profile, they can edit their biography.
+    - [ ] They can see an option to edit their biography.
+        - [ ] When they click on the biography section, they will see a form where they can edit their biography. The form will prepopulate with the current profile data.
+- [ ] When they enter invalid data on the edit form, the page will inform them of the failed validations.
+- [ ] They will see a `Submit` button for their edited profile.
+- [ ] When they click on the `Submit` button, the edited profile will appear on the `/` page.
+- [ ] A user is only authorized to edit their own profile.
 
 # Bonus
 
@@ -341,30 +324,35 @@
 - [ ] Only the user who has left the comment will be authorized to delete the comment.
 - [ ] The user will be able to leave another comment for the same deck.
 
-## User Profile Page
-### Viewing a User Profile Page
+### Studying a Deck
+* As an authenticated user, I will be able to study decks that I have marked as `Study List`.
+* When I am viewing a deck (`/decks/:deckId/`) that I have previously marked as `Study List`, I can click a button that says `Study`.
+* When I am viewing a deck (`/decks/:deckId/`) that I have not previously marked as `Study List`, I can click a button that says `Study`. Clicking the `Study` button will add the deck to my `Study List` and initiate a study session.
+* When I click the `Study` button, I will see one card at a time. I will only see the front side of the card. In order to see the answer, I will have to click a `Reveal Answer` button.
+* When I click the `Reveal Answer` button, I can indicate if I got the answer right or not.
+    * If I indicate that I have gotten the answer correct, the card will change color to indicate that I got the answer correct.
+    * If I indicate that I have gotten the answer wrong, the card will not change color.
+* I can see each card at least once while studying a deck.
+* If I have indicated that I have gotten all answers in a deck correct, the deck will remain in my `Study List`.
+
+#### Acceptance Criteria
+- [ ] Authenticated users can study any deck.
+- [ ] When they are viewing a deck (`/decks/:deckId/`) that they have previously added to their `Study List`, they can click a button that says `Study`.
+- [ ] When they are viewing a deck (`/decks/:deckId/`) that they have not previously added to their `Study List`, they can click a button that says `Study`. The deck will be added to their `Study List` and a study session will begin.
+- [ ] When they click the `Study` button, they will see one card at a time. They will only see the front side of the card. In order to see the answer, they will have to click a `Reveal Answer` button.
+- [ ] When they click the `Reveal Answer` button, they can indicate if they got the answer right or wrong.
+    - [ ] If they indicate that they have gotten the answer correct, the card will change color.
+    - [ ] If they indicate that they have gotten the answer wrong, the card will not change color.
+- [ ] The user can see each card at least once while studying a deck.
+- [ ] If the user has indicated that they have gotten all answers in a deck correct, the deck will remain in their `Study List`.
+
+### Viewing Another User's Profile
 * As an authenticated user, I can view any user's profile when I navigate to `/users/:userId`.
-* I can see their username and decks that they have added to their `Study List`.
+* I will be able to see their username, biography, decks they have created and decks on their study list.
 
 #### Acceptance Criteria
-- [ ] Only authenticated users can navigate to `/users/:userId`.
-- [ ] Username, biography, and decks that a user has added to their `Study List` will be displayed on `/users/:userId`.
+- [ ] Authenticated users can view another user's profile page by navigating to `/users/:userId`.
+- [ ] They will be able to view the user's username, biography, decks they have created and decks on their study list.
 
-### Editing a User Profile
-* As an authenticated user, when I am viewing my own profile (`/users/:userId`), I can edit my profile.
-    * I will see an `Edit Profile` button.
-* When I click the `Edit Profile` button, a form will appear with prepopulated data that is currently in my profile.
-* I will be able to edit my biography.
-* When I enter invalid data on the `Edit Profile` form, the page will inform me of the failed validations.
-* I will see a `Submit` button for my edited user profile.
-* When I click on the `Submit` button, my edited profile will appear on the `/users/:userId` page.
-* I will be unable to edit another user's profile.
 
-#### Acceptance Criteria
-- [ ] When an authenticated user is viewing their own profile (`/users/:userId`), they can edit their profile.
-    - [ ] They can see an `Edit Profile` button.
-        - [ ] When they click the `Edit Profile` button, they will see a form where they can edit their biography. The form will prepopulate with the current profile data.
-- [ ] When they enter invalid data on the `Edit Profile` form, the page will inform them of the failed validations.
-- [ ] They will see a `Submit` button for their edited profile.
-- [ ] When they click on the `Submit` button, the edited profile will appear on the `/users/:userId` page.
-- [ ] A user is only authorized to edit their own profile.
+

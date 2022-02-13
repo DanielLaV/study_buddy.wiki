@@ -34,7 +34,7 @@
 * Authenticated users will be able to view the search bar within the navigation bar.
 * Authenticated users can enter a search query and view the results of all decks, tags, and cards that match that query.
 
-### 7. User Profile Page
+## 7. User Profile Page
 * Display username and biography as well as all of the decks they own and decks that they have added to their "Study List".
 * Allow users to edit their biography on their user profile page.
 

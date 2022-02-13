@@ -38,6 +38,11 @@ This web app uses the following API routes to dynamically update the page.
     * `POST /api/user-study-decks/:userId`
     * `DELETE /api/user-study-decks/:userId`
 
+### User Profile Page
+* An authenticated user may view and edit their biography on their profile page without causing a refresh/redirect.
+    * `GET /api/:userId`
+    * `PUT /api/:userId`
+
 ## Bonus Routes
 
 ### Deck Comments

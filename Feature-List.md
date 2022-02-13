@@ -56,8 +56,8 @@
 * Authenticated users can create comments and leave them on any deck.
 * Authenticated users can edit and delete comments that they have created.
 
-## 9B. Studying a Deck
+### 9B. Studying a Deck
 * Authenticated users can study a deck:  they will see the front side of one card at a time, click a button to reveal the answer, and mark the card as correct or incorrect.
 
-## 9C. View Other Profile Pages
+### 9C. View Other Profile Pages
 * Allow authenticated users to view any user's page

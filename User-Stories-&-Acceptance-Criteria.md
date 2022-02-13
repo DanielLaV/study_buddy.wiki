@@ -324,7 +324,7 @@
 - [ ] Only the user who has left the comment will be authorized to delete the comment.
 - [ ] The user will be able to leave another comment for the same deck.
 
-### Studying a Deck
+## Studying a Deck
 * As an authenticated user, I will be able to study decks that I have marked as `Study List`.
 * When I am viewing a deck (`/decks/:deckId/`) that I have previously marked as `Study List`, I can click a button that says `Study`.
 * When I am viewing a deck (`/decks/:deckId/`) that I have not previously marked as `Study List`, I can click a button that says `Study`. Clicking the `Study` button will add the deck to my `Study List` and initiate a study session.
@@ -346,6 +346,7 @@
 - [ ] The user can see each card at least once while studying a deck.
 - [ ] If the user has indicated that they have gotten all answers in a deck correct, the deck will remain in their `Study List`.
 
+## User Profile Page
 ### Viewing Another User's Profile
 * As an authenticated user, I can view any user's profile when I navigate to `/users/:userId`.
 * I will be able to see their username, biography, decks they have created and decks on their study list.
@@ -353,6 +354,3 @@
 #### Acceptance Criteria
 - [ ] Authenticated users can view another user's profile page by navigating to `/users/:userId`.
 - [ ] They will be able to view the user's username, biography, decks they have created and decks on their study list.
-
-
-

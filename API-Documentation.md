@@ -34,8 +34,10 @@ This web app uses the following API routes to dynamically update the page.
     * `DELETE /api/tags/:tagId`
 
 ### `Study List`
-* An authenticated user may add or remove decks to their `Study List` without causing a refresh or redirect.
-    * `POST /api/user-study-decks/:deckId`
+* An authenticated user may view, add, or remove decks to their `Study List` without causing a refresh or redirect.
+    * `GET /api/user-study-decks/:userId`
+    * `POST /api/user-study-decks/:userId`
+    * `DELETE /api/user-study-decks/:userId`
 
 ## Bonus Routes
 

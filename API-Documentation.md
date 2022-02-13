@@ -28,9 +28,8 @@ This web app uses the following API routes to dynamically update the page.
 * When viewing a specific deck, an authenticated user may view all tags associated with that specific deck.
     * `GET /api/decks/:deckId/tags`
 
-* An authenticated user may create new tags on a deck that they have created. They can also edit and delete tags on decks that they have created without causing a refresh/redirect.
+* An authenticated user may create new tags on a deck that they have created. They can also delete tags on decks that they have created without causing a refresh/redirect.
     * `POST /api/tags/`
-    * `PUT /api/tags/:tagId`
     * `DELETE /api/tags/:tagId`
 
 ### `Study List`
